@@ -1262,6 +1262,7 @@ setInterval(() => {
   }
 }, 5000);
 </script><script src="WAVE_Remote_Actions.js"></script><script>start(0);</script><dialog id="remote-help" aria-labelledby="remote-heading"><h2 id="remote-heading">Connect your phone</h2>
-<ol><li>Pair your Android phone and laptop over Bluetooth.</li><li>In WAVE Remote 2.4 or later, select <b>Browser</b>, choose this laptop and tap <b>Start remote</b>.</li><li>Choose your phone in desktop Chrome and allow the connection.</li></ol>
-<p role="status" id="remote-notice"></p><form method="dialog"><button>Cancel</button><button type="button" id="choose-phone">Choose phone</button></form></dialog>
-<script src="browser-remote.js"></script></body></html>
+<ol><li>Pair the phone and laptop in Bluetooth settings.</li><li>In WAVE Remote 2.5, select <b>Browser</b>, select this laptop and tap <b>Start remote</b>.</li><li>Wait for <b>Ready</b> on the phone. Click <b>Choose phone</b> and select your phone or WAVE Remote.</li></ol>
+<details><summary style="color:#00695f;cursor:pointer;font-weight:600">Phone missing?</summary><p>Keep the app open. Cancel the picker and try <b>Show all ports</b>. Select only the outgoing Bluetooth COM port assigned to your phone.</p><p>If you see no matching port, open Windows Bluetooth settings, then More Bluetooth settings → COM Ports. Add an outgoing port for the phone’s WAVE Remote service, then try again.</p></details>
+<p role="status" id="remote-notice"></p><form method="dialog"><button>Cancel</button><button type="button" id="all-ports">Show all ports</button><button type="button" id="choose-phone">Choose phone</button></form></dialog>
+<script src="browser-remote.js?v=25"></script></body></html>

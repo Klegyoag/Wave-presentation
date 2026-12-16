@@ -6,12 +6,14 @@
   const dialog=document.getElementById('remote-help');
   const notice=document.getElementById('remote-notice');
   const choose=document.getElementById('choose-phone');
+  const allPorts=document.getElementById('all-ports');
+  const spp='00001101-0000-1000-8000-00805f9b34fb';
   const supported=!!navigator.serial?.requestPort;
   let active=null;
   const encoder=new TextEncoder();
   function explain(message=''){
     notice.textContent=message;
-    choose.hidden=!supported;
+    choose.hidden=allPorts.hidden=!supported;
     if(!dialog.open) dialog.showModal();
   }
   button.onclick=()=>{
@@ -96,11 +98,23 @@
       await close(session);
     }catch{await close(session,'Remote disconnected. Start the remote again and select your phone.');}
   }
-  choose.onclick=async()=>{
+  choose.onclick=()=>connect(false);
+  allPorts.onclick=()=>connect(true);
+  async function connect(unfiltered){
     if(active||!supported)return;
-    choose.disabled=true;
+    choose.disabled=allPorts.disabled=true;
     try{
-      const port=await navigator.serial.requestPort({allowedBluetoothServiceClassIds:[service],filters:[{bluetoothServiceClassId:service}]});
+      const port=unfiltered ? await navigator.serial.requestPort() :
+        await navigator.serial.requestPort({
+          allowedBluetoothServiceClassIds:[service],
+          filters:[{bluetoothServiceClassId:service},{bluetoothServiceClassId:spp}]
+        });
+      const info=port.getInfo();
+      if(info.usbVendorId!==undefined || (info.bluetoothServiceClassId &&
+          ![service,spp].includes(info.bluetoothServiceClassId.toLowerCase()))){
+        explain('Choose the Bluetooth port for your WAVE phone.');
+        return;
+      }
       await port.open({baudRate:115200,bufferSize:65536});
       const session=active={port,writes:Promise.resolve(),ready:false};
       session.reader=port.readable.getReader();
@@ -112,8 +126,8 @@
       void receive(session);
     }catch(e){
       if(active)await close(active);
-      explain(e.name==='NotFoundError'?'No phone selected. Check pairing and tap Start remote on the phone.':'Could not open the remote. Check Bluetooth, close other connected tabs and try again.');
-    }finally{choose.disabled=false;}
+      explain(e.name==='NotFoundError'?'No phone selected. Keep the phone on the Ready screen and try Show all ports.':'Could not open the remote. Check Bluetooth, close other connected tabs and try again.');
+    }finally{choose.disabled=allPorts.disabled=false;}
   };
   dialog.addEventListener('keydown',e=>e.stopPropagation());
   dialog.addEventListener('close',()=>button.blur());
