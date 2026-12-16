@@ -55,3 +55,8 @@ body{overflow:auto}
 @media(max-width:365px){.landing{padding:14px}.download{font-size:11px;padding:11px}}
 @media(max-height:510px) and (orientation:landscape){.landing{padding:12px 20px}.landing-content{padding:8px 0}.hero-logo{width:12vh;margin-bottom:4px}.landing .wordmark{width:min(60vw,74vh);margin:6px auto}.landing h1{margin:4px}.landing p{margin:5px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){.landing:before,.landing-content{animation:none}.download{transition:none}}
+/* Online presentation */
+.landing .view{letter-spacing:0;padding:16px 28px;font-size:16px;min-height:50px;box-shadow:0 8px 24px #00685a30}
+.landing .view:hover{transform:translateY(-2px)}
+@media(max-width:750px){.landing .view{font-size:15px;padding:14px 24px}}
+@media(max-height:510px) and (orientation:landscape){.landing .view{min-height:38px;padding:9px 20px;font-size:14px;margin-top:6px}.landing .wordmark{width:min(55vw,60vh)}.landing-content{padding:5px 0}.hero-logo{width:10vh}}
