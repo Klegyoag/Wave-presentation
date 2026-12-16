@@ -58,6 +58,7 @@ add(1,'Questions','wave.show','Reveal WAVE','Open the WAVE product reveal',()=>g
 const film=(id,label,fn)=>add(2,'Official film','film.'+id,label,label,async()=>{go(12);await fn(stage().querySelector('video'))});
 film('play','Play',v=>v.play());film('pause','Pause',v=>v.pause());film('mute','Toggle mute',v=>v.muted=!v.muted);
 for(const seconds of [-10,10])film('seek'+seconds,'Seek '+seconds+' seconds',v=>v.currentTime=Math.min(v.duration||Infinity,Math.max(0,v.currentTime+seconds)));
+for(const [id,label] of WaveQuality.options)add(2,'Video quality','quality.'+id,label,'Change film resolution',()=>{if(index===12)WaveQuality.select(id)});
 film('continue','Continue to demonstration',()=>go(9));
 group(13,demoNames,'demo',true);
 demoNames.forEach((name,n)=>{
@@ -131,6 +132,7 @@ function controls(){
   const [key,n,k]=id.split('.');
   if(key==='section'&&+n===index&&+k===(index>=21?0:tab))out.push(id);
   if(index===1&&['question','questions','wave'].includes(key))out.push(id);
+  if(index===12&&key==='quality'&&WaveQuality.enabled())out.push(id);
   if(index===12&&key==='film'&&n!== (stage().querySelector('video')?.paused?'pause':'play'))out.push(id);
   if(index===13&&key==='demo'&&(!k||+n===demoMode))out.push(id);
   if(index===15&&(key==='previews'||key==='gallery'&&k==='open'))out.push(id);
@@ -146,7 +148,7 @@ function state(){
  const gallery=stage().querySelector('.research-caption'), v=stage().querySelector('video'), g=tabGroups[index];
  const heading=stage().querySelector('h1,h2')?.textContent.trim();
  const tab=stage().querySelector('.section-sidebar [aria-pressed=true]')?.getAttribute('aria-label');
- const selection=document.querySelector('#remote-detail h2')?.textContent||gallery?.textContent||stage().querySelector('.p07-detail strong')?.textContent||tab||'';
+ const selection=index===12?WaveQuality.label():document.querySelector('#remote-detail h2')?.textContent||gallery?.textContent||stage().querySelector('.p07-detail strong')?.textContent||tab||'';
  return {type:'state',controls:controls(),step:revealStep,steps:revealQueue.length,chapter:started?slides[index].part:0,slide:started?index:-1,title:started?(heading||slides[index].title):'Home',selection,
    tab:g?tabs[g]:null,demo:demoMode,frames:[...stage().querySelectorAll('.demo-counter')].map(x=>x.textContent),paused:demoPaused,
    gallery:evidenceTrigger?.dataset.evidenceKind||null,metric:index===18?activeMetric:null,revenue:index===18?forecastRevenue:null,
@@ -165,4 +167,5 @@ window.chrome?.webview?.addEventListener('message',({data})=>{
   }).catch(e=>post({type:'error',message:e.message}));
 });
 if(window.chrome?.webview){setInterval(publish,350);post(manifest);publish(true)}
-})();
+})();
+
