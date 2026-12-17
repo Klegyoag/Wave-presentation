@@ -39,7 +39,7 @@ function detail(title, text) {
 function group(i, labels, key, mode=false) {
   labels.forEach((name,n)=>add(slides[i].part,slides[i].title,key+'.'+n,name,'Open '+name,()=>go(i,mode?undefined:n,mode?n:undefined)));
 }
-slides.forEach((s,i)=>add(s.part,s.title,'slide.'+i,s.title,'Open presentation position '+i,()=>{
+slides.forEach((s,i)=>i!==20&&add(s.part,s.title,'slide.'+i,s.title,'Open presentation position '+i,()=>{
   go(i,tabGroups[i]==='closing'?i-21:tabGroups[i]?0:undefined,i===13?-1:undefined);
   closeResearchEvidence(false);
 }));
@@ -73,26 +73,13 @@ demoNames.forEach((name,n)=>{
   })));
 });
 group(14,tech.map(x=>x.t),'tech');group(16,['Market','Competitive Advantage','Revenue'],'market');group(17,comp.map(x=>x.t),'comp');group(18,finance.map(x=>x.t),'finance');
-Object.entries(evidenceAssetsByKind).forEach(([kind,assets])=>{
-  const open=(position,force=false)=>{
-    go(15);const trigger=stage().querySelector('[data-evidence-kind="'+kind+'"]');
-    if(evidenceTrigger!==trigger||force){closeResearchEvidence(false);openResearchEvidence(trigger,position)}
-  };
-  const a=(id,label,fn)=>add(5,kind,'gallery.'+kind+'.'+id,label,label,fn);
-  a('open','Open '+kind,()=>open());assets.forEach((item,j)=>a('image.'+j,item.title,()=>open(j,true)));
-  for(const action of ['prev','next','pause','close'])a(action,{prev:'Previous image',next:'Next image',pause:'Pause / resume',close:'Back'}[action],()=>{open();click('[data-research-action="'+action+'"]')});
-});
-add(5,'Overview','previews','Pause / resume previews','Toggle card loops',()=>{go(15);closeResearchEvidence(false);click('.research-preview-toggle')});
+group(15,assurance.map(x=>x.t),'assurance');
 metricNames.forEach((name,i)=>['select','increase','decrease'].forEach(command=>add(6,'Forecast · '+name,'metric.'+i+'.'+command,command+' '+name,'Use the existing forecast slider',()=>{
   go(18,1);const el=stage().querySelector('[data-pillar="'+i+'"]');el.click();
   if(command!=='select')el.dispatchEvent(new KeyboardEvent('keydown',{key:command==='increase'?'ArrowUp':'ArrowDown',bubbles:true}));
 })));
 add(6,'Financial forecast','finance.reset','Reset Year 1','Restore the base forecast',()=>{go(18,1);click('[data-model-reset]')});
-group(19,p07Titles,'risk');
-[p07Risks,p07Strategies,p07Road].forEach((items,t)=>items.forEach((v,i)=>add(7,p07Titles[t],'risk.'+t+'.'+i,v.slice(0,t===2?2:1).join(' · '),'Select item in '+p07Titles[t],()=>{go(19,t);click('[data-p07-choice="'+i+'"]')})));
-RISKS.forEach((risk,i)=>['a','b'].forEach(k=>add(7,risk.title,'option.'+i+'.'+k,'Option '+k.toUpperCase()+' · '+risk[k][0],'Show original risk response',()=>{go(19,0);click('[data-p07-choice="'+i+'"]');detail(risk[k][0],risk[k].slice(1).join('\n\n'))})));
-teamProfiles.forEach((m,i)=>add(8,'Team members','member.'+i,m.name,'Show member responsibilities',()=>{go(20);detail(m.name,[m.module+' · '+m.role,m.task,m.summary,...m.details.map(d=>d.join(' · '))].join('\n\n'))}));
-
+group(19,riskLabels,'risk');
 // Build stable focus targets from the actual slide templates, including static panels.
 const sectionSelector='h3,h4,.v37-layer b,.inv-card b,.real-layer b,.architecture-diagram [aria-label],.mn-stat small,.source a,.inv-road b,.inv-alloc b,.v51-usp-card b';
 const originalIndex=index, originalTabs={...tabs};
