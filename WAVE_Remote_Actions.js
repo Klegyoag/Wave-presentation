@@ -39,7 +39,7 @@ function detail(title, text) {
 function group(i, labels, key, mode=false) {
   labels.forEach((name,n)=>add(slides[i].part,slides[i].title,key+'.'+n,name,'Open '+name,()=>go(i,mode?undefined:n,mode?n:undefined)));
 }
-slides.forEach((s,i)=>presentationOrder.includes(i)&&add(s.part,s.title,'slide.'+i,s.title,'Open presentation position '+i,()=>{
+presentationOrder.forEach(i=>add(slides[i].part,slides[i].title,'slide.'+i,slides[i].title,'Open presentation position '+i,()=>{
   go(i,tabGroups[i]==='closing'?i-21:tabGroups[i]?0:undefined,i===13?0:undefined);
   closeResearchEvidence(false);
 }));
