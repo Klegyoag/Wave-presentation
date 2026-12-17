@@ -39,8 +39,8 @@ function detail(title, text) {
 function group(i, labels, key, mode=false) {
   labels.forEach((name,n)=>add(slides[i].part,slides[i].title,key+'.'+n,name,'Open '+name,()=>go(i,mode?undefined:n,mode?n:undefined)));
 }
-slides.forEach((s,i)=>i!==20&&add(s.part,s.title,'slide.'+i,s.title,'Open presentation position '+i,()=>{
-  go(i,tabGroups[i]==='closing'?i-21:tabGroups[i]?0:undefined,i===13?-1:undefined);
+slides.forEach((s,i)=>presentationOrder.includes(i)&&add(s.part,s.title,'slide.'+i,s.title,'Open presentation position '+i,()=>{
+  go(i,tabGroups[i]==='closing'?i-21:tabGroups[i]?0:undefined,i===13?0:undefined);
   closeResearchEvidence(false);
 }));
 const global=(id,name,run)=>add(0,'Presentation',id,name,name,run);
@@ -87,7 +87,7 @@ try {
   slides.forEach((slide,i)=>{
     const g=tabGroups[i];
     const count=({tech:tech.length,market:market.length,comp:comp.length,finance:finance.length,risk:3})[g]||1;
-    if([13,15,19,20].includes(i))return;
+    if(!presentationOrder.includes(i)||[13,15,19,21].includes(i))return;
     for(let t=0;t<count;t++){
       index=i;if(g)tabs[g]=g==='closing'?i-21:t;
       const template=document.createElement('template');template.innerHTML=pitchMarkup(i,slide.render());
@@ -118,7 +118,7 @@ function controls(){
  for(const {id} of catalogue){
   const [key,n,k]=id.split('.');
   if(key==='section'&&+n===index&&+k===(index>=21?0:tab))out.push(id);
-  if(index===1&&['question','questions','wave'].includes(key))out.push(id);
+  if(index===1&&['question'].includes(key))out.push(id);
   if(index===12&&key==='quality'&&WaveQuality.enabled())out.push(id);
   if(index===12&&key==='film'&&n!== (stage().querySelector('video')?.paused?'pause':'play'))out.push(id);
   if(index===13&&key==='demo'&&(!k||+n===demoMode))out.push(id);
@@ -136,7 +136,7 @@ function state(){
  const heading=stage().querySelector('h1,h2')?.textContent.trim();
  const tab=stage().querySelector('.section-sidebar [aria-pressed=true]')?.getAttribute('aria-label');
  const selection=index===12?WaveQuality.label():document.querySelector('#remote-detail h2')?.textContent||gallery?.textContent||stage().querySelector('.p07-detail strong')?.textContent||tab||'';
- return {type:'state',controls:controls(),step:revealStep,steps:revealQueue.length,chapter:started?slides[index].part:0,slide:started?index:-1,title:started?(heading||slides[index].title):'Home',selection,
+ return {type:'state',controls:controls(),step:revealStep,steps:revealQueue.length,chapter:started?slides[index].part:0,slide:started?index:-1,title:started?(index===15&&tabs.assurance===1?'Engineering Optimization':heading||slides[index].title):'Home',selection,
    tab:g?tabs[g]:null,demo:demoMode,frames:[...stage().querySelectorAll('.demo-counter')].map(x=>x.textContent),paused:demoPaused,
    gallery:evidenceTrigger?.dataset.evidenceKind||null,metric:index===18?activeMetric:null,revenue:index===18?forecastRevenue:null,
    playing:v?!v.paused:null,muted:v?v.muted:null,intro:introOpened,importing:!$('screen-modal').hidden,fullscreen:document.body.classList.contains('presentation-fullscreen')};
