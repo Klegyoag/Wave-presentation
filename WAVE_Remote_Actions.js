@@ -86,7 +86,7 @@ const originalIndex=index, originalTabs={...tabs};
 try {
   slides.forEach((slide,i)=>{
     const g=tabGroups[i];
-    const count=({tech:tech.length,market:market.length,comp:comp.length,finance:finance.length,risk:3})[g]||1;
+    const count=({assurance:assurance.length,tech:tech.length,market:market.length,comp:comp.length,finance:finance.length,risk:3})[g]||1;
     if(!presentationOrder.includes(i)||[13,15,19,21].includes(i))return;
     for(let t=0;t<count;t++){
       index=i;if(g)tabs[g]=g==='closing'?i-21:t;
@@ -122,7 +122,7 @@ function controls(){
   if(index===12&&key==='quality'&&WaveQuality.enabled())out.push(id);
   if(index===12&&key==='film'&&n!== (stage().querySelector('video')?.paused?'pause':'play'))out.push(id);
   if(index===13&&key==='demo'&&(!k||+n===demoMode))out.push(id);
-  if(index===15&&(key==='previews'||key==='gallery'&&k==='open'))out.push(id);
+
   if(key===tabGroups[index]&&(!k||+n===tab)&&(n!=='reset'||tab===1))out.push(id);
   if(index===18&&tab===1&&key==='metric'||index===19&&tab===0&&key==='option'||index===20&&key==='member')out.push(id);
  }
